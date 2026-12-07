@@ -255,6 +255,24 @@ a { color: inherit; }
 .testo-legale h2 { margin-top: 40px; }
 .testo-legale h2:first-child { margin-top: 0; }
 .testo-legale p { margin-top: 12px; }
+.testo-legale .bottone { margin-top: 16px; font-family: inherit; color: inherit; }
+
+/* ---------- Banner dei cookie (5/12/2026; js/consenso.js) ----------
+   Tendina dall'alto a tutta larghezza, corta; sotto, il sito scurito. «Rifiuta» e «Accetta» uguali; la X vale «Rifiuta». */
+.consenso { position: fixed; inset: 0; z-index: 100000; background: rgba(0, 28, 68, .6); }
+.consenso[hidden] { display: none; }
+.consenso-tendina { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; padding: 20px 64px 20px 24px; border-bottom: 1px solid rgba(184, 152, 88, .5); font-size: 15px; line-height: 1.5; animation: consenso-scende 200ms var(--curva); }
+.consenso-tendina p { max-width: 40em; }
+.consenso-bottoni { display: flex; gap: 12px; }
+.consenso-bottoni .bottone { min-width: 132px; justify-content: center; font-family: inherit; color: inherit; }
+.consenso-chiudi { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+@keyframes consenso-scende { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .consenso-tendina { animation: none; } }
+@media (max-width: 767px) {
+  .consenso-tendina { padding: 48px 20px 20px; font-size: 14px; }
+  .consenso-bottoni { width: 100%; }
+  .consenso-bottoni .bottone { flex: 1; min-width: 0; }
+}
 
 /* ---------- Icone animate (una classe per icona, posizione per sezione) ---------- */
 .deco { position: absolute; z-index: 1; pointer-events: none; }

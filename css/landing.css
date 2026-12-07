@@ -1,0 +1,154 @@
+/* Landing delle campagne (/ristorante-pesce-chiavari/). Solo quello che la home non ha già: il resto è stile.css. */
+
+/* Barra: logo a sinistra, Chiama a destra */
+.landing .testata-spazio { flex: 1; }
+
+/* Hero: sopratitolo, attributi con icona, due bottoni */
+.landing .hero .occhiello { color: var(--oro); }
+.hero-attributi { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 16px; }
+.hero-attributi li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hero-attributi svg { flex: none; fill: none; stroke: var(--oro); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.landing .hero-bottoni { margin-top: 28px; }
+.landing .hero .bottone.secondario { color: var(--bianco); border-color: rgba(255, 255, 255, .85); }
+
+/* Caselle e righe sotto, nelle fasce bianche e blu */
+.pillole-chiare { margin-top: 28px; }
+.pillole-chiare .pillola { border-color: rgba(0, 37, 88, .45); color: var(--blu); }
+.riga-sotto { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(184, 152, 88, .5); }
+.riga-sotto + .riga-sotto { margin-top: 16px; padding-top: 16px; }
+.misura.riga-sotto { margin-top: 20px; }
+.misura.riga-sotto + .misura.riga-sotto { margin-top: 16px; }
+.riga-sotto .testo-link { white-space: nowrap; }
+.pillole + .orari-riga { margin-top: 28px; }
+
+/* Sezioni nuove: stesso respiro delle sorelle della home */
+.s-pasta .colonna-testo { padding-top: 32px; }   /* come .s-filosofia della home */
+.s-vini .colonna-testo { padding-top: 48px; }    /* come .s-ricerca della home */
+.landing .colonna-testo > .bottone { margin-top: 32px; }
+@media (max-width: 1023px) { .s-pasta .colonna-testo, .s-vini .colonna-testo { padding-top: 0; } }
+
+/* Gli ingredienti: griglia di 6 caselle di solo testo (3 x 2, da telefono 2 x 3), con la riga oro di .riga-sotto sopra ogni casella.
+   I nomi stanno su una riga (&nbsp; nell'HTML; va a capo solo il gambero): il testo scende sotto i 15 px quanto basta
+   perché «Acciughe di Monterosso» (circa 11,8 volte la misura del carattere) stia nella sua casella */
+.ingredienti-griglia { container-type: inline-size; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+.ingredienti-griglia li { padding-top: 14px; border-top: 1px solid rgba(184, 152, 88, .5); font-size: min(15px, calc((100cqi - 48px) / 35.4)); }
+.ingredienti-griglia strong { display: block; margin-bottom: 4px; }
+@media (max-width: 767px) {
+  .ingredienti-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .ingredienti-griglia li { font-size: min(15px, calc((100cqi - 12px) / 23.6)); }
+}
+.s-ingredienti .colonna-testo { padding-top: 20px; }   /* 40 px di aria sotto la foto della pasta che sporge */
+@media (max-width: 1023px) { .s-ingredienti .colonna-testo { padding-top: 0; } }
+
+/* Il percorso degustazione: le 5 portate sono tendine come le domande frequenti (.faq di stile.css e il suo
+   script in stile.js), con l'ancora e la catena a sinistra; sulla fascia blu righe chiare e il cerchio dell'ancora blu */
+.percorso-portate { margin: 10px 0 0; }
+.percorso-portate details { border-bottom-color: rgba(255, 255, 255, .28); }
+.percorso-portate summary { padding: 14px 0 14px 52px; font-size: 20px; line-height: 1.2; }
+.percorso-portate details p { max-width: none; margin: 0 0 16px 52px; font-size: 15px; line-height: 1.4; opacity: .85; }
+.percorso-portate .ancora-faq { left: 0; right: auto; top: 6px; transform-origin: 0 50%; --fondo-ancora: var(--blu); }
+.percorso-portate .catena { left: 14px; right: auto; top: 12px; }
+.percorso-portate details[open] .ancora-faq { top: max(6px, calc(100% - 52px)); }
+.percorso-portate details[open] .catena { height: calc(100% - 58px); }
+.percorso-portate + .misura { margin-top: 20px; }
+.s-percorso .colonna-testo { padding-top: 0; }
+@media (max-width: 767px) {
+  .percorso-portate summary { font-size: 19px; }
+}
+
+/* Nessuna parola sola sull'ultima riga di titoli e testi; i titoli H2 riempiono tutta la riga della colonna (Gabriele, 6/12: niente righe pari) */
+.landing main :is(h1, h2, p, li, summary) { text-wrap: pretty; }
+
+/* Comparsa leggera dei contenuti di ogni sezione (js/landing.js mette .e-vista) */
+.js .landing main .sezione > .contenuto { transition: opacity .8s var(--curva), transform .8s var(--curva); }
+.js .landing main .sezione:not(.e-vista) > .contenuto { opacity: 0; transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  .js .landing main .sezione > .contenuto { transition: none; }
+  .js .landing main .sezione:not(.e-vista) > .contenuto { opacity: 1; transform: none; }
+}
+
+/* Piede: i nomi delle sezioni della pagina */
+.piede-sezioni { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 40px; font-size: 15px; }
+.piede-sezioni a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.piede-sezioni a:hover, .piede-sezioni a:focus-visible { color: var(--oro); }
+.piede-sezioni + .copyright { margin-top: 16px; }
+
+/* Gabriele, 6/12: il riquadro blu della hero solo sul computer; sotto i 1024 px andrebbe sotto la foto e spezza fra hero e pagina */
+@media (max-width: 1023px) { .landing .hero .riquadro { display: none; } }
+
+@media (max-width: 767px) {
+  .hero-attributi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; font-size: 14px; margin-top: 20px; }
+  .hero-attributi li { align-items: flex-start; white-space: normal; line-height: 1.25; }   /* le righe lunghe vanno a capo, l'icona resta sulla prima riga */
+  .landing .hero-bottoni { margin-top: 20px; }
+  .piede-sezioni { gap: 0 20px; margin-top: 28px; }
+}
+
+/* Il timone fisso (stile.css: da telefono 48 px a 16 px dal fondo, quindi alto fino a 64 px) non copre l'ultima riga del piede */
+@media (max-width: 767px) {
+  .landing .copyright { padding-bottom: 84px; }
+}
+@media (max-width: 359px) {
+  .hero-attributi { font-size: 13px; gap: 8px; }
+  .hero-attributi svg { width: 18px; height: 18px; }
+}
+
+/* Riquadro piccolo sull'angolo della foto o del video: le foto si alternano (js/landing.js) */
+.giostra { position: absolute; z-index: 3; bottom: -28px; width: 42%; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: var(--blu-notte); outline: 1px solid rgba(184, 152, 88, .9); outline-offset: 6px; box-shadow: 0 0 0 6px var(--giostra-fondo, var(--blu)); cursor: default; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fascia-bianca .giostra { --giostra-fondo: var(--bianco); }
+.griglia-sx .giostra { right: -28px; }
+.griglia-dx .giostra { left: -28px; }
+.cornice-foto .giostra img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--curva); pointer-events: none; -webkit-user-drag: none; }
+.cornice-foto .giostra img:first-child, .cornice-foto .giostra img.e-attiva { opacity: 1; }
+.cornice-foto .giostra img:first-child:not(.e-attiva):not(:only-of-type) { opacity: 0; }
+.giostra:not(:has(.e-attiva)) img:first-child { opacity: 1; }
+.giostra-punti { position: absolute; left: 10px; right: 10px; bottom: 6px; z-index: 2; display: flex; gap: 4px; }
+.giostra-punti button { flex: 1; height: 16px; padding: 7px 0; border: 0; background: none; cursor: pointer; }
+.giostra-punti button::before { content: ""; display: block; height: 2px; background: rgba(255, 255, 255, .4); transition: background-color .3s; }
+.giostra-punti button[aria-current="true"]::before { background: var(--bianco); }
+.giostra-freccia { display: none; }
+@media (hover: hover) and (min-width: 768px) {
+  .giostra-freccia { display: block; position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: var(--bianco); cursor: pointer; opacity: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .75)); transition: opacity .2s; }
+  .giostra-freccia::before { content: ""; position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; margin: -5px 0 0 -5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+  .giostra-freccia-prima { left: 0; }
+  .giostra-freccia-prima::before { transform: rotate(135deg); }
+  .giostra-freccia-dopo { right: 0; }
+  .giostra-freccia-dopo::before { transform: rotate(-45deg); }
+  .giostra:hover .giostra-freccia, .giostra:focus-within .giostra-freccia { opacity: 1; }
+  .giostra-freccia:hover { color: var(--oro); }
+}
+@media (max-width: 767px) {
+  .griglia-sx .giostra, .griglia-dx .giostra { top: 16px; right: 16px; bottom: auto; left: auto; width: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cornice-foto .giostra img { transition: none; }
+}
+
+/* Bottiglia di vino bio che versa (copiata identica da pagine.css, La mia Cucina): nella landing si vede solo da telefono, sopra il titolo dei vini */
+.bottiglia-bio { flex: none; align-self: flex-end; width: 198px; height: 133px; margin: -93px 0 0 -32px; }   /* a sinistra il disegno ha 65 px vuoti */
+.bottiglia-bio svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bottiglia-bio .bottiglia, .bottiglia-bio .tappo, .bottiglia-bio .vino-calice { transform-box: view-box; }
+.bottiglia-bio .bottiglia { transform-origin: 31.92px 19.1px; animation: bottiglia-versa 6s linear infinite; }
+.bottiglia-bio .tappo { transform-origin: 25px 10.8px; animation: bottiglia-tappo 6s linear infinite; }
+.bottiglia-bio .filo-vino { animation: bottiglia-filo 6s linear infinite; }
+.bottiglia-bio .vino-calice { transform-origin: 44.5px 23.6px; animation: bottiglia-vino 6s linear infinite; }
+@keyframes bottiglia-versa { 0% { transform: rotate(0.00deg); } 16.333% { transform: rotate(0.03deg); } 16.917% { transform: rotate(0.27deg); } 17.208% { transform: rotate(0.54deg); } 17.458% { transform: rotate(0.88deg); } 17.708% { transform: rotate(1.31deg); } 17.958% { transform: rotate(1.87deg); } 18.208% { transform: rotate(2.54deg); } 18.417% { transform: rotate(3.20deg); } 18.792% { transform: rotate(4.63deg); } 19.125% { transform: rotate(6.16deg); } 19.458% { transform: rotate(7.95deg); } 19.833% { transform: rotate(10.26deg); } 20.208% { transform: rotate(12.88deg); } 20.583% { transform: rotate(15.82deg); } 20.958% { transform: rotate(19.05deg); } 21.333% { transform: rotate(22.55deg); } 21.667% { transform: rotate(25.87deg); } 22% { transform: rotate(29.37deg); } 22.333% { transform: rotate(33.03deg); } 22.708% { transform: rotate(37.32deg); } 23.417% { transform: rotate(45.77deg); } 24.667% { transform: rotate(61.17deg); } 25.167% { transform: rotate(67.26deg); } 25.667% { transform: rotate(73.17deg); } 26.125% { transform: rotate(78.36deg); } 26.625% { transform: rotate(83.70deg); } 26.875% { transform: rotate(86.23deg); } 27.125% { transform: rotate(88.65deg); } 27.375% { transform: rotate(90.95deg); } 27.583% { transform: rotate(92.78deg); } 27.833% { transform: rotate(94.86deg); } 28.042% { transform: rotate(96.49deg); } 28.292% { transform: rotate(98.32deg); } 28.542% { transform: rotate(100.01deg); } 28.792% { transform: rotate(101.57deg); } 29.042% { transform: rotate(102.98deg); } 29.292% { transform: rotate(104.24deg); } 29.542% { transform: rotate(105.37deg); } 29.792% { transform: rotate(106.36deg); } 30.083% { transform: rotate(107.33deg); } 30.333% { transform: rotate(108.03deg); } 30.625% { transform: rotate(108.69deg); } 30.875% { transform: rotate(109.12deg); } 31.167% { transform: rotate(109.50deg); } 31.458% { transform: rotate(109.76deg); } 31.75% { transform: rotate(109.91deg); } 32.5% { transform: rotate(110.00deg); } 54% { transform: rotate(109.99deg); } 54.542% { transform: rotate(109.82deg); } 55% { transform: rotate(109.39deg); } 55.417% { transform: rotate(108.67deg); } 55.833% { transform: rotate(107.59deg); } 56.208% { transform: rotate(106.26deg); } 56.583% { transform: rotate(104.58deg); } 56.958% { transform: rotate(102.54deg); } 57.292% { transform: rotate(100.40deg); } 57.625% { transform: rotate(97.98deg); } 58% { transform: rotate(94.92deg); } 58.375% { transform: rotate(91.51deg); } 58.75% { transform: rotate(87.78deg); } 59.042% { transform: rotate(84.68deg); } 59.375% { transform: rotate(80.94deg); } 59.708% { transform: rotate(77.01deg); } 60.083% { transform: rotate(72.39deg); } 60.75% { transform: rotate(63.83deg); } 62.292% { transform: rotate(43.46deg); } 62.75% { transform: rotate(37.61deg); } 63.125% { transform: rotate(32.99deg); } 63.542% { transform: rotate(28.11deg); } 63.917% { transform: rotate(23.97deg); } 64.292% { transform: rotate(20.11deg); } 64.667% { transform: rotate(16.56deg); } 65.042% { transform: rotate(13.34deg); } 65.417% { transform: rotate(10.47deg); } 65.792% { transform: rotate(7.97deg); } 66.167% { transform: rotate(5.84deg); } 66.542% { transform: rotate(4.08deg); } 66.917% { transform: rotate(2.67deg); } 67.292% { transform: rotate(1.61deg); } 67.667% { transform: rotate(0.86deg); } 67.958% { transform: rotate(0.46deg); } 68.25% { transform: rotate(0.21deg); } 68.583% { transform: rotate(0.06deg); } 69% { transform: rotate(0.00deg); } 100% { transform: rotate(0.00deg); } }
+@keyframes bottiglia-tappo { 0% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 1.00; } 8.333% { transform: translate(-0.00px, -0.00px) rotate(-0.0deg); opacity: 1.00; } 8.583% { transform: translate(-0.06px, -0.86px) rotate(-1.4deg); opacity: 1.00; } 8.875% { transform: translate(-0.13px, -1.76px) rotate(-3.0deg); opacity: 1.00; } 9.125% { transform: translate(-0.19px, -2.45px) rotate(-4.5deg); opacity: 1.00; } 9.417% { transform: translate(-0.26px, -3.16px) rotate(-6.1deg); opacity: 1.00; } 9.708% { transform: translate(-0.34px, -3.78px) rotate(-7.7deg); opacity: 1.00; } 10% { transform: translate(-0.41px, -4.32px) rotate(-9.4deg); opacity: 1.00; } 10.292% { transform: translate(-0.48px, -4.78px) rotate(-11.0deg); opacity: 1.00; } 10.583% { transform: translate(-0.55px, -5.16px) rotate(-12.7deg); opacity: 1.00; } 11% { transform: translate(-0.65px, -5.60px) rotate(-15.0deg); opacity: 0.99; } 11.292% { transform: translate(-0.72px, -5.83px) rotate(-16.6deg); opacity: 0.95; } 11.583% { transform: translate(-0.79px, -6.02px) rotate(-18.3deg); opacity: 0.85; } 11.875% { transform: translate(-0.86px, -6.16px) rotate(-19.9deg); opacity: 0.70; } 12.208% { transform: translate(-0.94px, -6.27px) rotate(-21.8deg); opacity: 0.49; } 12.542% { transform: translate(-1.03px, -6.34px) rotate(-23.7deg); opacity: 0.29; } 12.875% { transform: translate(-1.11px, -6.38px) rotate(-25.5deg); opacity: 0.13; } 13.042% { transform: translate(-1.15px, -6.39px) rotate(-26.5deg); opacity: 0.07; } 13.25% { transform: translate(-1.20px, -6.40px) rotate(-27.7deg); opacity: 0.02; } 13.667% { transform: translate(-1.30px, -6.40px) rotate(-30.0deg); opacity: 0.00; } 89.125% { transform: translate(-1.30px, -6.40px) rotate(-30.0deg); opacity: 0.00; } 89.167% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.00; } 90.125% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.02; } 90.542% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.06; } 90.958% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.12; } 91.708% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.29; } 93.583% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.78; } 94.125% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.89; } 94.667% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 0.96; } 95.542% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 1.00; } 100% { transform: translate(0.00px, 0.00px) rotate(0.0deg); opacity: 1.00; } }
+@keyframes bottiglia-filo { 0% { stroke-dashoffset: 105.0; } 31.083% { stroke-dashoffset: 104.9; } 31.208% { stroke-dashoffset: 104.2; } 31.375% { stroke-dashoffset: 102.3; } 31.542% { stroke-dashoffset: 99.3; } 31.667% { stroke-dashoffset: 96.4; } 31.833% { stroke-dashoffset: 91.6; } 31.958% { stroke-dashoffset: 87.3; } 32.208% { stroke-dashoffset: 76.8; } 32.458% { stroke-dashoffset: 64.0; } 32.583% { stroke-dashoffset: 56.7; } 32.75% { stroke-dashoffset: 45.9; } 32.875% { stroke-dashoffset: 37.2; } 33.042% { stroke-dashoffset: 24.6; } 33.167% { stroke-dashoffset: 14.5; } 33.333% { stroke-dashoffset: 0.0; } 53.333% { stroke-dashoffset: -0.0; } 53.542% { stroke-dashoffset: -0.8; } 53.792% { stroke-dashoffset: -4.1; } 54.042% { stroke-dashoffset: -9.7; } 54.167% { stroke-dashoffset: -13.4; } 54.333% { stroke-dashoffset: -19.3; } 54.583% { stroke-dashoffset: -30.1; } 54.75% { stroke-dashoffset: -38.7; } 54.875% { stroke-dashoffset: -45.8; } 55.125% { stroke-dashoffset: -61.9; } 55.375% { stroke-dashoffset: -80.4; } 55.542% { stroke-dashoffset: -94.1; } 55.667% { stroke-dashoffset: -105.0; } 99.958% { stroke-dashoffset: -105.0; } 100% { stroke-dashoffset: 105.0; } }
+@keyframes bottiglia-vino { 0% { transform: translate(0px, 5.40px) rotate(0.00deg); opacity: 0.00; } 31.667% { transform: translate(0px, 5.40px) rotate(0.00deg); opacity: 0.00; } 32.333% { transform: translate(0px, 5.40px) rotate(0.00deg); opacity: 1.00; } 33% { transform: translate(0px, 5.40px) rotate(0.00deg); opacity: 1.00; } 33.042% { transform: translate(0px, 5.29px) rotate(0.00deg); opacity: 1.00; } 33.208% { transform: translate(0px, 5.11px) rotate(0.00deg); opacity: 1.00; } 33.458% { transform: translate(0px, 4.92px) rotate(0.01deg); opacity: 1.00; } 33.75% { transform: translate(0px, 4.75px) rotate(0.04deg); opacity: 1.00; } 34.25% { transform: translate(0px, 4.50px) rotate(0.22deg); opacity: 1.00; } 35.167% { transform: translate(0px, 4.14px) rotate(0.77deg); opacity: 1.00; } 35.417% { transform: translate(0px, 4.05px) rotate(0.84deg); opacity: 1.00; } 35.667% { transform: translate(0px, 3.97px) rotate(0.83deg); opacity: 1.00; } 35.917% { transform: translate(0px, 3.89px) rotate(0.72deg); opacity: 1.00; } 36.208% { transform: translate(0px, 3.79px) rotate(0.48deg); opacity: 1.00; } 37.208% { transform: translate(0px, 3.50px) rotate(-0.73deg); opacity: 1.00; } 37.667% { transform: translate(0px, 3.37px) rotate(-1.18deg); opacity: 1.00; } 38.125% { transform: translate(0px, 3.25px) rotate(-1.45deg); opacity: 1.00; } 38.583% { transform: translate(0px, 3.13px) rotate(-1.49deg); opacity: 1.00; } 39% { transform: translate(0px, 3.03px) rotate(-1.32deg); opacity: 1.00; } 39.417% { transform: translate(0px, 2.93px) rotate(-0.99deg); opacity: 1.00; } 39.833% { transform: translate(0px, 2.83px) rotate(-0.53deg); opacity: 1.00; } 40.792% { transform: translate(0px, 2.61px) rotate(0.68deg); opacity: 1.00; } 41.25% { transform: translate(0px, 2.51px) rotate(1.15deg); opacity: 1.00; } 41.708% { transform: translate(0px, 2.42px) rotate(1.43deg); opacity: 1.00; } 42.167% { transform: translate(0px, 2.32px) rotate(1.49deg); opacity: 1.00; } 42.583% { transform: translate(0px, 2.23px) rotate(1.35deg); opacity: 1.00; } 43.042% { transform: translate(0px, 2.14px) rotate(0.99deg); opacity: 1.00; } 43.458% { transform: translate(0px, 2.06px) rotate(0.52deg); opacity: 1.00; } 44.417% { transform: translate(0px, 1.87px) rotate(-0.69deg); opacity: 1.00; } 44.875% { transform: translate(0px, 1.78px) rotate(-1.15deg); opacity: 1.00; } 45.333% { transform: translate(0px, 1.70px) rotate(-1.43deg); opacity: 1.00; } 45.75% { transform: translate(0px, 1.62px) rotate(-1.50deg); opacity: 1.00; } 46.167% { transform: translate(0px, 1.54px) rotate(-1.37deg); opacity: 1.00; } 46.625% { transform: translate(0px, 1.46px) rotate(-1.03deg); opacity: 1.00; } 47.042% { transform: translate(0px, 1.39px) rotate(-0.57deg); opacity: 1.00; } 48.042% { transform: translate(0px, 1.21px) rotate(0.69deg); opacity: 1.00; } 48.5% { transform: translate(0px, 1.13px) rotate(1.15deg); opacity: 1.00; } 48.958% { transform: translate(0px, 1.06px) rotate(1.43deg); opacity: 1.00; } 49.375% { transform: translate(0px, 0.99px) rotate(1.50deg); opacity: 1.00; } 49.792% { transform: translate(0px, 0.92px) rotate(1.37deg); opacity: 1.00; } 50.25% { transform: translate(0px, 0.84px) rotate(1.02deg); opacity: 1.00; } 50.667% { transform: translate(0px, 0.77px) rotate(0.57deg); opacity: 1.00; } 51.667% { transform: translate(0px, 0.61px) rotate(-0.69deg); opacity: 1.00; } 52.167% { transform: translate(0px, 0.53px) rotate(-1.19deg); opacity: 1.00; } 52.708% { transform: translate(0px, 0.45px) rotate(-1.48deg); opacity: 1.00; } 53.292% { transform: translate(0px, 0.36px) rotate(-1.57deg); opacity: 1.00; } 53.792% { transform: translate(0px, 0.28px) rotate(-1.38deg); opacity: 1.00; } 54.208% { transform: translate(0px, 0.22px) rotate(-0.94deg); opacity: 1.00; } 54.542% { transform: translate(0px, 0.17px) rotate(-0.39deg); opacity: 1.00; } 55.292% { transform: translate(0px, 0.06px) rotate(1.15deg); opacity: 1.00; } 55.667% { transform: translate(0px, 0.00px) rotate(1.80deg); opacity: 1.00; } 55.917% { transform: translate(0px, 0.00px) rotate(2.04deg); opacity: 1.00; } 56.208% { transform: translate(0px, 0.00px) rotate(2.18deg); opacity: 1.00; } 56.5% { transform: translate(0px, 0.00px) rotate(2.17deg); opacity: 1.00; } 56.792% { transform: translate(0px, 0.00px) rotate(2.03deg); opacity: 1.00; } 57.333% { transform: translate(0px, 0.00px) rotate(1.47deg); opacity: 1.00; } 58.417% { transform: translate(0px, 0.00px) rotate(-0.07deg); opacity: 1.00; } 58.875% { transform: translate(0px, 0.00px) rotate(-0.63deg); opacity: 1.00; } 59.375% { transform: translate(0px, 0.00px) rotate(-1.04deg); opacity: 1.00; } 59.875% { transform: translate(0px, 0.00px) rotate(-1.20deg); opacity: 1.00; } 60.292% { transform: translate(0px, 0.00px) rotate(-1.15deg); opacity: 1.00; } 60.708% { transform: translate(0px, 0.00px) rotate(-0.97deg); opacity: 1.00; } 62.125% { transform: translate(0px, 0.00px) rotate(0.10deg); opacity: 1.00; } 62.625% { transform: translate(0px, 0.00px) rotate(0.41deg); opacity: 1.00; } 63.083% { transform: translate(0px, 0.00px) rotate(0.59deg); opacity: 1.00; } 63.5% { transform: translate(0px, 0.00px) rotate(0.66deg); opacity: 1.00; } 64.333% { transform: translate(0px, 0.00px) rotate(0.53deg); opacity: 1.00; } 66.25% { transform: translate(0px, 0.00px) rotate(-0.23deg); opacity: 1.00; } 67.125% { transform: translate(0px, 0.00px) rotate(-0.36deg); opacity: 1.00; } 67.833% { transform: translate(0px, 0.00px) rotate(-0.31deg); opacity: 1.00; } 69.708% { transform: translate(0px, 0.00px) rotate(0.10deg); opacity: 1.00; } 70.708% { transform: translate(0px, 0.00px) rotate(0.20deg); opacity: 1.00; } 74.292% { transform: translate(0px, 0.00px) rotate(-0.11deg); opacity: 1.00; } 77.917% { transform: translate(0px, 0.00px) rotate(0.06deg); opacity: 1.00; } 81.458% { transform: translate(0px, 0.00px) rotate(-0.03deg); opacity: 1.00; } 87.417% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.99; } 88.333% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.94; } 89.208% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.83; } 90% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.68; } 91.917% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.27; } 92.917% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.10; } 93.417% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.05; } 93.958% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.02; } 95.292% { transform: translate(0px, 0.00px) rotate(0.00deg); opacity: 0.00; } 95.333% { transform: translate(0px, 5.40px) rotate(0.00deg); opacity: 0.00; } 100% { transform: translate(0px, 5.40px) rotate(0.00deg); opacity: 0.00; } }
+@media (prefers-reduced-motion: reduce) {
+  .bottiglia-bio .bottiglia, .bottiglia-bio .tappo, .bottiglia-bio .filo-vino, .bottiglia-bio .vino-calice { animation: none; }
+  .bottiglia-bio .tappo { opacity: 0; }
+}
+.landing .bottiglia-bio { display: none; }
+@media (max-width: 767px) {
+  .landing .bottiglia-bio { display: block; order: -1; align-self: flex-start; width: 127px; height: 85px; margin: 0 0 0 -28px; }
+}
+
+/* Foto grande che gira: più foto nella stessa cornice, si alternano come nel riquadro piccolo */
+.gira { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.gira > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--curva); pointer-events: none; -webkit-user-drag: none; }
+.gira > img.e-attiva, .gira:not(:has(.e-attiva)) > img:first-child { opacity: 1; }
+.gira > .giostra-punti { left: 16px; right: 16px; bottom: 10px; }
+.gira-piena { position: absolute; inset: 0; }   /* foto grande che gira sotto un riquadro piccolo che sporge (L'ambiente) */
+@media (hover: hover) and (min-width: 768px) { .gira:hover .giostra-freccia, .gira:focus-within .giostra-freccia { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gira > img { transition: none; } }
