@@ -1,6 +1,6 @@
 // Osteria da Anna — consenso ai cookie e Google Tag Manager (5/12/2026). Senza librerie.
 // Sta nella <head> di ogni pagina. Google Tag Manager parte sempre (Gabriele, 5/12/2026).
-// Senza «Accetta»: Google Ads ha il consenso negato; Google Analytics conta pagine e clic in forma anonima (Gabriele,
+// Senza «Accetta»: Google Ads ha il consenso negato; Google Analytics conta pagine e clic senza cookie (Gabriele,
 // 17/12/2026): i suoi cookie restano in memoria, nel browser non si salva niente e il numero casuale cambia a ogni pagina.
 // Per questo analytics_storage non si dichiara negato: Analytics nasconde dai rapporti gli eventi negati.
 // Con «Accetta» tutto passa a concesso e i cookie si salvano. La scelta si salva nella memoria del browser,
@@ -11,7 +11,7 @@
   var CHIAVE = 'consenso';
   var SEI_MESI = 182 * 24 * 60 * 60 * 1000;
 
-  // Stato di partenza per Google (Consent Mode v2): pubblicità negata, Analytics anonimo (vedi sopra).
+  // Stato di partenza per Google (Consent Mode v2): pubblicità negata, Analytics senza cookie (vedi sopra).
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
@@ -114,7 +114,7 @@
       banner.className = 'consenso';
       banner.innerHTML =
         '<div class="consenso-tendina fascia-blu" role="dialog" aria-modal="true" aria-label="Cookie" aria-describedby="consenso-testo">' +
-          '<p id="consenso-testo">Contiamo le visite in forma anonima, senza cookie. Con il vostro sì usiamo anche i cookie di Google Analytics e Google Ads. <a class="testo-link" href="/cookie-policy">Cookie policy</a></p>' +
+          '<p id="consenso-testo">Con il vostro sì usiamo i cookie di Google Analytics e Google Ads, per capire come viene usato il sito. <a class="testo-link" href="/cookie-policy">Cookie policy</a></p>' +
           '<div class="consenso-bottoni">' +
             '<button class="bottone secondario" type="button" data-consenso="no">Rifiuta</button>' +
             '<button class="bottone secondario" type="button" data-consenso="si">Accetta</button>' +
